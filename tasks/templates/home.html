@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>My Tasks</h1>
+
+        <a href="/accounts/logout/">Logout</a>
+        <a href="/add/">Add New Task</a>
+
+        {% for task in tasks %}
+            <div class="task-box">
+                <div class="task-title">{{ task.title }}</div>
+                <div class="task-desc">{{ task.description }}</div>
+
+                <a href="/edit/{{ task.id }}">Edit</a>
+                <a href="/delete/{{ task.id }}" class="delete-btn">Delete</a>
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
